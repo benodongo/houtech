@@ -16,6 +16,15 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load environment variables from a .env file at the project root, if present.
+# This lets you keep secrets (SECRET_KEY, DB password, email password) out of
+# the codebase on cPanel. Falls back gracefully if python-dotenv isn't installed.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(BASE_DIR / '.env')
+except ImportError:
+    pass
+
 # Environment selector: 'local' (default) uses SQLite, 'production' uses MySQL.
 DJANGO_ENV = os.environ.get('DJANGO_ENV', 'local')
 
@@ -24,12 +33,19 @@ DJANGO_ENV = os.environ.get('DJANGO_ENV', 'local')
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-4$l!2-21i1c&ta(@wbdc3%eh*7(&%83q-w=g^mm1lpr(g-$5@c'
+# Set DJANGO_SECRET_KEY in the environment (or .env) on the server.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-4$l!2-21i1c&ta(@wbdc3%eh*7(&%83q-w=g^mm1lpr(g-$5@c',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = DJANGO_ENV != 'production'
 
-ALLOWED_HOSTS = ['houtech.co.ke', 'mail.houtech.co.ke']
+ALLOWED_HOSTS = ['houtech.co.ke', 'www.houtech.co.ke', 'mail.houtech.co.ke']
+_extra_hosts = os.environ.get('DJANGO_ALLOWED_HOSTS', '')
+if _extra_hosts:
+    ALLOWED_HOSTS += [h.strip() for h in _extra_hosts.split(',') if h.strip()]
 if DEBUG:
     ALLOWED_HOSTS += ['localhost', '127.0.0.1']
 
@@ -48,6 +64,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -137,10 +154,21 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'houtech/static')
 ]
+
+# WhiteNoise serves static files in production (compressed, no manifest hashing
+# so existing theme assets keep their original names).
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
 
 #media files
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -162,3 +190,22 @@ if DJANGO_ENV == 'production':
 else:
     # Local development: print emails to the console instead of sending them.
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# CSRF trusted origins are required for POST forms served over HTTPS (Django 4+).
+CSRF_TRUSTED_ORIGINS = ['https://houtech.co.ke', 'https://www.houtech.co.ke']
+_extra_csrf = os.environ.get('CSRF_TRUSTED_ORIGINS', '')
+if _extra_csrf:
+    CSRF_TRUSTED_ORIGINS += [o.strip() for o in _extra_csrf.split(',') if o.strip()]
+
+# Production security hardening.
+if DJANGO_ENV == 'production':
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = 'DENY'
+    # Turn these on only after HTTPS/SSL is active to avoid redirect loops.
+    SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'False') == 'True'
+    SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '0'))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True

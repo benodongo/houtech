@@ -4,5 +4,9 @@ pillow==10.4.0
 sqlparse==0.5.1
 tzdata==2024.1
 
+# Serving static/media files on cPanel (production) and reading .env secrets.
+whitenoise==6.7.0
+python-dotenv==1.0.1
+
 # Only needed in production (DJANGO_ENV=production) which uses MySQL.
 PyMySQL==1.1.1
