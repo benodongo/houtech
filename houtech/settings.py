@@ -64,7 +64,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -72,6 +71,24 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# Enable WhiteNoise static-file serving only if it's installed. Keeping this
+# optional means a plain file upload without `pip install -r requirements.txt`
+# won't crash the site the way a hard import would — the server's existing
+# static configuration keeps working in that case.
+try:
+    import whitenoise  # noqa: F401
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+    STORAGES = {
+        'default': {
+            'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        },
+        'staticfiles': {
+            'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+        },
+    }
+except ImportError:
+    pass
 
 ROOT_URLCONF = 'houtech.urls'
 
@@ -159,16 +176,9 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'houtech/static')
 ]
 
-# WhiteNoise serves static files in production (compressed, no manifest hashing
-# so existing theme assets keep their original names).
-STORAGES = {
-    'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
-    },
-    'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
-    },
-}
+# Note: the WhiteNoise staticfiles storage backend (used for production) is
+# configured conditionally next to MIDDLEWARE above, so it only applies when
+# the whitenoise package is installed.
 
 #media files
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
