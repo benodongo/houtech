@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Our Services | Houtech{% endblock %}
+{% block content %}
+
+<!-- Page hero -->
+<section class="page-hero" style="background-image: url('{% static 'revolution/assets/bg1.jpg' %}');">
+    <span class="ph-ring"></span>
+    <div class="container">
+        <span class="ph-eyebrow">What We Offer</span>
+        <h1>Our Services</h1>
+        <nav class="breadcrumb-ht">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Home</a>
+            <span class="sep">/</span>
+            <span>Services</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Approach -->
+<section class="section has-decor">
+    <span class="blob blob-amber" style="width:300px;height:300px;top:-40px;right:-120px;"></span>
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-reveal>
+                <div class="media-stack">
+                    <div class="media-frame accent">
+                        <span class="img-tag">Since 2019</span>
+                        <img src="{% static 'images/p12.jpeg' %}" alt="Houtech at work">
+                    </div>
+                    <div class="badge-float">
+                        <div class="ic"><i class="fa-solid fa-helmet-safety"></i></div>
+                        <div>
+                            <div class="n">6+</div>
+                            <div class="t">Service areas</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-reveal data-reveal-delay="1">
+                <div class="section-head left p-0 m-0">
+                    <span class="eyebrow">Our Approach</span>
+                    <h2 class="section-title">End-To-End Construction &amp; <span class="text-amber">Supply</span> Solutions</h2>
+                    <p class="section-desc">From the first site survey to final handover, Houtech delivers reliable, engineered results across roads, buildings, energy infrastructure, water and general supplies.</p>
+                </div>
+                <ul class="check-list row row-cols-1 row-cols-sm-2 g-2 mt-3">
+                    <li class="col">Qualified civil &amp; structural engineers</li>
+                    <li class="col">Modern equipment &amp; methods</li>
+                    <li class="col">Transparent, contractual delivery</li>
+                    <li class="col">Strict safety &amp; quality standards</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-navy" href="{% url 'contact' %}">Request a Quote <i class="fa-solid fa-arrow-right"></i></a>
+                    <a class="btn btn-outline-navy" href="{% url 'projects' %}">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services grid -->
+<section class="section bg-soft">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Main Services</span>
+            <h2 class="section-title">What We <span class="text-amber">Do Best</span></h2>
+            <p class="section-desc">Comprehensive services delivered to the highest engineering standards.</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="{{ forloop.counter0|divisibleby:3|yesno:'0,1' }}">
+                <div class="card-ht service-card">
+                    <div class="thumb">
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        <span class="icon"><i class="fa-solid fa-helmet-safety"></i></span>
+                    </div>
+                    <div class="body">
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.description }}</p>
+                        {% if service.link %}<a class="more" href="{{ service.link }}">Read More <i class="fa-solid fa-arrow-right"></i></a>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">Services will appear here soon.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="section has-decor">
+    <span class="dot-grid" style="top:50px;left:24px;"></span>
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">How We Work</span>
+            <h2 class="section-title">Our Delivery <span class="text-amber">Process</span></h2>
+            <p class="section-desc">A disciplined workflow that keeps every project on time and on budget.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-reveal>
+                <div class="proc-step">
+                    <span class="step-n">01</span>
+                    <div class="ic"><i class="fa-solid fa-clipboard-list"></i></div>
+                    <h3>Consultation</h3>
+                    <p>We listen to your needs, study the site and define clear objectives and milestones.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-reveal data-reveal-delay="1">
+                <div class="proc-step">
+                    <span class="step-n">02</span>
+                    <div class="ic"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>Design &amp; Plan</h3>
+                    <p>Our engineers develop practical, compliant designs and a costed delivery plan.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-reveal data-reveal-delay="2">
+                <div class="proc-step">
+                    <span class="step-n">03</span>
+                    <div class="ic"><i class="fa-solid fa-trowel-bricks"></i></div>
+                    <h3>Construction</h3>
+                    <p>We build with modern equipment, skilled crews and strict quality control.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-reveal data-reveal-delay="3">
+                <div class="proc-step">
+                    <span class="step-n">04</span>
+                    <div class="ic"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3>Handover</h3>
+                    <p>Final inspection, snag-free handover and ongoing support after completion.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats band -->
+<section class="section-sm bg-navy">
+    <div class="container">
+        <div class="row g-4 stats-band on-dark">
+            <div class="col-6 col-lg-3" data-reveal>
+                <div class="stat"><div class="num"><span data-count="120">0</span><span class="suffix">+</span></div><div class="label">Projects Delivered</div></div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="1">
+                <div class="stat"><div class="num"><span data-count="6">0</span></div><div class="label">Service Areas</div></div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="2">
+                <div class="stat"><div class="num"><span data-count="30">0</span><span class="suffix">+</span></div><div class="label">Happy Clients</div></div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="3">
+                <div class="stat"><div class="num"><span data-count="5">0</span><span class="suffix">+</span></div><div class="label">Years Experience</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5" data-reveal>
+                <span class="eyebrow">FAQ</span>
+                <h2 class="section-title">Frequently Asked <span class="text-amber">Questions</span></h2>
+                <p class="section-desc">Answers to the questions clients ask us most. Can't find yours? Get in touch.</p>
+                <a class="btn btn-navy mt-2" href="{% url 'contact' %}">Ask a Question <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="col-lg-7" data-reveal data-reveal-delay="1">
+                <div class="accordion accordion-ht" id="faq">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What types of projects does Houtech handle?</button></h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">We deliver roads, schools, hospitals, estates, dams, boreholes, electrical and civil works, plus general order supplies for both public and private clients.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Do you work with both government and private clients?</button></h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Yes. We have delivered projects for county governments, national agencies and private developers, from small builds to major infrastructure.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How do you ensure quality and timely delivery?</button></h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Every project follows a structured process with clear milestones, qualified engineers, modern equipment and continuous quality control from start to handover.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">How can I request a quote?</button></h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Simply reach us through the contact page or call our office. Share your project scope and we'll prepare a detailed, no-obligation quotation.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" style="background-image: url('{% static 'revolution/assets/bg2.jpg' %}');">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8" data-reveal>
+                <span class="eyebrow">We're Here to Help You</span>
+                <h2 class="mb-0">We Offer Building &amp; Renovating Services You Can Trust</h2>
+            </div>
+            <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="1">
+                <a class="btn btn-amber btn-lg" href="{% url 'contact' %}">Request a Quote <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

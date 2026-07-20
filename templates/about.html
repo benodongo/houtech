@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About Us | Houtech{% endblock %}
+{% block content %}
+
+<!-- Page hero -->
+<section class="page-hero" style="background-image: url('{% static 'images/aboutus.jpg' %}');">
+    <span class="ph-ring"></span>
+    <div class="container">
+        <span class="ph-eyebrow">Who We Are</span>
+        <h1>About Us</h1>
+        <nav class="breadcrumb-ht">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Home</a>
+            <span class="sep">/</span>
+            <span>About Us</span>
+        </nav>
+    </div>
+</section>
+
+<!-- About -->
+<section class="section has-decor">
+    <span class="blob blob-amber" style="width:320px;height:320px;bottom:-60px;left:-120px;"></span>
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-reveal>
+                <div class="section-head left p-0 m-0">
+                    <span class="eyebrow">About Company</span>
+                    <h2 class="section-title">Houtech is the leading <span class="text-amber">Construction</span> company in Kenya</h2>
+                    <p class="section-desc">We are a leading supply and general construction company in Kenya, majoring in the construction of roads, schools, hospitals, estates, dams and boreholes.</p>
+                </div>
+
+                <div data-tabs class="mt-4">
+                    <div class="ht-tabs">
+                        <button class="active" data-target="tab-mission">Mission</button>
+                        <button data-target="tab-quality">Quality Policy</button>
+                        <button data-target="tab-vision">Vision</button>
+                    </div>
+                    <div id="tab-mission" class="ht-tab-pane active">
+                        <ul class="check-list">
+                            <li>We are committed to providing value to the company's stakeholders — including customers, dealers, shareholders, employees and communities.</li>
+                            <li>To professionally construct quality civil works infrastructure that satisfies our clients' needs.</li>
+                        </ul>
+                    </div>
+                    <div id="tab-quality" class="ht-tab-pane">
+                        <p class="lead-ht">We aim to maintain a leadership position in the construction industry by virtue of our commitment to quality and innovative technology.</p>
+                    </div>
+                    <div id="tab-vision" class="ht-tab-pane">
+                        <p class="lead-ht">To be a company positioned to take up any challenge in the supplies and infrastructure industry, and a role model for other upcoming companies in the sector.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-reveal data-reveal-delay="1">
+                <div class="media-stack">
+                    <div class="media-frame accent">
+                        <span class="img-tag">Est. 2019</span>
+                        <img src="{% static 'images/p12.jpeg' %}" alt="Houtech project">
+                        <div class="experience-badge">
+                            <div class="n">5+</div>
+                            <div class="t">Years of<br>Experience</div>
+                        </div>
+                    </div>
+                    <div class="badge-float">
+                        <div class="ic"><i class="fa-solid fa-award"></i></div>
+                        <div>
+                            <div class="n">120+</div>
+                            <div class="t">Projects done</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why choose us -->
+<section class="section bg-soft has-decor">
+    <span class="dot-grid" style="top:40px;right:24px;"></span>
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Why Choose Us</span>
+            <h2 class="section-title">Built On Trust, Quality &amp; <span class="text-amber">Expertise</span></h2>
+            <p class="section-desc">The values that set every Houtech project apart from the rest.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-reveal>
+                <div class="feature-box">
+                    <div class="icon"><i class="fa-solid fa-medal"></i></div>
+                    <h3>Proven Quality</h3>
+                    <p>Robust civil works engineered to meet national standards and last for decades.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-reveal data-reveal-delay="1">
+                <div class="feature-box">
+                    <div class="icon"><i class="fa-solid fa-people-group"></i></div>
+                    <h3>Expert Team</h3>
+                    <p>Qualified civil and structural engineers backed by skilled, experienced crews.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-reveal data-reveal-delay="2">
+                <div class="feature-box">
+                    <div class="icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3>On-Time Delivery</h3>
+                    <p>Disciplined project management that keeps every build on schedule and on budget.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-reveal data-reveal-delay="3">
+                <div class="feature-box">
+                    <div class="icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>Trusted Support</h3>
+                    <p>Clear communication and reliable support from first survey to final handover.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="section-sm bg-navy">
+    <div class="container">
+        <div class="row g-4 stats-band on-dark">
+            <div class="col-6 col-lg-3" data-reveal>
+                <div class="stat">
+                    <div class="num"><span data-count="120">0</span><span class="suffix">+</span></div>
+                    <div class="label">Projects Completed</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="1">
+                <div class="stat">
+                    <div class="num"><span data-count="5">0</span><span class="suffix">+</span></div>
+                    <div class="label">Years Experience</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="2">
+                <div class="stat">
+                    <div class="num"><span data-count="30">0</span><span class="suffix">+</span></div>
+                    <div class="label">Happy Clients</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="3">
+                <div class="stat">
+                    <div class="num"><span data-count="35">0</span><span class="suffix">+</span></div>
+                    <div class="label">Team Members</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="section">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Best Team</span>
+            <h2 class="section-title">Focused Minds Of Our <span class="text-amber">Experts</span></h2>
+            <p class="section-desc">A dedicated team of professionals driving every Houtech project forward.</p>
+        </div>
+        <div class="row g-4">
+            {% for member in team_members %}
+            <div class="col-lg-3 col-md-6" data-reveal>
+                <div class="team-card">
+                    <div class="photo">
+                        <img src="{{ member.image.url }}" alt="{{ member.name }}">
+                        <div class="socials">
+                            {% if member.facebook_link %}<a href="{{ member.facebook_link }}" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
+                            {% if member.twitter_link %}<a href="{{ member.twitter_link }}" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+                            {% if member.linkedin_link %}<a href="{{ member.linkedin_link }}" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>{% endif %}
+                        </div>
+                    </div>
+                    <h3 class="name"><a href="{% url 'team_detail' member.pk %}">{{ member.name }}</a></h3>
+                    <div class="role">{{ member.position }}</div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">Team members will appear here soon.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section bg-soft">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Testimonials</span>
+            <h2 class="section-title">What Our <span class="text-amber">Clients</span> Say</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4" data-reveal>
+                <div class="testimonial">
+                    <div class="quote-mark">&ldquo;</div>
+                    <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>The work done by Houtech satisfied our contractual quality requirements, technical standards and specifications, as well as timely work schedule.</p>
+                    <div class="who">
+                        <img src="{% static 'clients/camc.jpg' %}" alt="CAMC">
+                        <div><div class="n">Song Deyun</div><div class="r">Site Manager, CAMC</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-reveal data-reveal-delay="1">
+                <div class="testimonial">
+                    <div class="quote-mark">&ldquo;</div>
+                    <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>The contract works, as per the specifications and drawings, are now completed to my complete satisfaction.</p>
+                    <div class="who">
+                        <img src="{% static 'clients/kisii.jpg' %}" alt="Kisii">
+                        <div><div class="n">Duke Okioga</div><div class="r">Building Supervisor</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-reveal data-reveal-delay="2">
+                <div class="testimonial">
+                    <div class="quote-mark">&ldquo;</div>
+                    <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>Facilities were completed on date and in accordance with the terms of contract, to our satisfaction.</p>
+                    <div class="who">
+                        <img src="{% static 'clients/ketraco.png' %}" alt="KETRACO">
+                        <div><div class="n">Eng. Samson Akuto</div><div class="r">Senior Manager, Operations &amp; Maintenance</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

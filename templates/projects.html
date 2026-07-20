@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Projects | Houtech{% endblock %}
+{% block content %}
+
+<!-- Page hero -->
+<section class="page-hero" style="background-image: url('{% static 'images/aboutus.jpg' %}');">
+    <span class="ph-ring"></span>
+    <div class="container">
+        <span class="ph-eyebrow">Portfolio</span>
+        <h1>Our Projects</h1>
+        <nav class="breadcrumb-ht">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Home</a>
+            <span class="sep">/</span>
+            <span>Projects</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Featured showcase -->
+{% if portfolio_items %}
+{% with featured=portfolio_items.0 %}
+<section class="section pb-0">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center" data-reveal>
+            <div class="col-lg-7">
+                <a href="{% url 'project_detail' featured.pk %}" class="project-card" style="height:420px;">
+                    <img src="{{ featured.image.url }}" alt="{{ featured.title }}">
+                    <span class="plus"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    <div class="overlay" style="opacity:1;transform:none;">
+                        <div class="cat">{% for category in featured.categories.all %}{{ category.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+                        <h3>{{ featured.title }}</h3>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-5">
+                <span class="eyebrow">Featured Project</span>
+                <h2 class="section-title h3">{{ featured.title }}</h2>
+                <p class="section-desc">{{ featured.details|default:featured.description|truncatewords:45 }}</p>
+                <ul class="detail-list mt-3">
+                    {% if featured.clients %}<li><span class="k"><i class="fa-solid fa-user-tie"></i> Client</span><span class="v">{{ featured.clients }}</span></li>{% endif %}
+                    {% if featured.project_type %}<li><span class="k"><i class="fa-solid fa-layer-group"></i> Type</span><span class="v">{{ featured.project_type }}</span></li>{% endif %}
+                    {% if featured.completion_date %}<li><span class="k"><i class="fa-regular fa-calendar"></i> Completed</span><span class="v">{{ featured.completion_date|date:"M Y" }}</span></li>{% endif %}
+                </ul>
+                <a class="btn btn-navy mt-3" href="{% url 'project_detail' featured.pk %}">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endwith %}
+{% endif %}
+
+<!-- Grid -->
+<section class="section">
+    <div class="container" data-filter-group>
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">All Work</span>
+            <h2 class="section-title">Explore Our <span class="text-amber">Portfolio</span></h2>
+            <p class="section-desc">Filter by category to see the breadth of work we deliver across Kenya.</p>
+        </div>
+        {% if categories %}
+        <div class="pf-filter" data-reveal>
+            <button class="active" data-filter="all">All Projects</button>
+            {% for cat in categories %}
+            <button data-filter="{{ cat.name|slugify }}">{{ cat.name }}</button>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="row g-4">
+            {% for item in portfolio_items %}
+            <div class="col-lg-4 col-md-6 pf-item" data-cat="{% for c in item.categories.all %}{{ c.name|slugify }} {% endfor %}" data-reveal data-reveal-delay="{{ forloop.counter0|divisibleby:3|yesno:'0,1' }}">
+                <a class="project-card" href="{% url 'project_detail' item.pk %}">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    <span class="plus"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    <div class="overlay">
+                        <div class="cat">
+                            {% for category in item.categories.all %}{{ category.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        </div>
+                        <h3>{{ item.title }}</h3>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">Projects will appear here soon.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Stats band -->
+<section class="section-sm bg-navy">
+    <div class="container">
+        <div class="row g-4 stats-band on-dark">
+            <div class="col-6 col-lg-3" data-reveal>
+                <div class="stat"><div class="num"><span data-count="120">0</span><span class="suffix">+</span></div><div class="label">Projects Delivered</div></div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="1">
+                <div class="stat"><div class="num"><span data-count="8">0</span></div><div class="label">Sectors Served</div></div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="2">
+                <div class="stat"><div class="num"><span data-count="47">0</span></div><div class="label">Counties Reached</div></div>
+            </div>
+            <div class="col-6 col-lg-3" data-reveal data-reveal-delay="3">
+                <div class="stat"><div class="num"><span data-count="100">0</span><span class="suffix">%</span></div><div class="label">On-Time Handover</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" style="background-image: url('{% static 'revolution/assets/bg1.jpg' %}');">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8" data-reveal>
+                <span class="eyebrow">Start Your Project</span>
+                <h2 class="mb-0">Have a project in mind? Let's build it together.</h2>
+            </div>
+            <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="1">
+                <a class="btn btn-amber btn-lg" href="{% url 'contact' %}">Reach Us <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ team_member.name }} | Houtech{% endblock %}
+{% block content %}
+
+<!-- Page hero -->
+<section class="page-hero" style="background-image: url('{% static 'revolution/assets/bg2.jpg' %}');">
+    <span class="ph-ring"></span>
+    <div class="container">
+        <span class="ph-eyebrow">{{ team_member.position }}</span>
+        <h1>{{ team_member.name }}</h1>
+        <nav class="breadcrumb-ht">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Home</a>
+            <span class="sep">/</span>
+            <a href="{% url 'team' %}">Team</a>
+            <span class="sep">/</span>
+            <span>{{ team_member.name }}</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Details -->
+<section class="section has-decor">
+    <span class="blob blob-amber" style="width:300px;height:300px;top:-40px;left:-120px;"></span>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5" data-reveal>
+                <div class="media-stack">
+                    <div class="media-frame accent">
+                        <img src="{{ team_member.image.url }}" alt="{{ team_member.name }}">
+                    </div>
+                </div>
+                <div class="detail-card mt-4">
+                    <h3>Get In Touch</h3>
+                    <ul class="person-contact">
+                        <li>
+                            <span class="ic"><i class="fa-solid fa-user-tie"></i></span>
+                            <span><span class="lbl">Role</span><br><span class="val">{{ team_member.position }}</span></span>
+                        </li>
+                        <li>
+                            <span class="ic"><i class="fa-solid fa-envelope"></i></span>
+                            <span><span class="lbl">Email</span><br><span class="val"><a href="mailto:info@houtech.co.ke">info@houtech.co.ke</a></span></span>
+                        </li>
+                    </ul>
+                    {% if team_member.facebook_link or team_member.twitter_link or team_member.linkedin_link or team_member.google_plus_link %}
+                    <div class="d-flex gap-2 mt-3">
+                        {% if team_member.facebook_link %}<a class="btn btn-outline-navy" href="{{ team_member.facebook_link }}" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
+                        {% if team_member.twitter_link %}<a class="btn btn-outline-navy" href="{{ team_member.twitter_link }}" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+                        {% if team_member.linkedin_link %}<a class="btn btn-outline-navy" href="{{ team_member.linkedin_link }}" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>{% endif %}
+                        {% if team_member.google_plus_link %}<a class="btn btn-outline-navy" href="{{ team_member.google_plus_link }}" aria-label="Google"><i class="fa-brands fa-google"></i></a>{% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-7" data-reveal data-reveal-delay="1">
+                <span class="eyebrow">Team Member</span>
+                <h2 class="section-title mb-1">{{ team_member.name }}</h2>
+                <div class="role text-amber fw-bold mb-3" style="font-family:var(--ht-font-head);">{{ team_member.position }}</div>
+                {% if team_member.biography %}<p class="lead-ht">{{ team_member.biography }}</p>{% endif %}
+
+                <div class="quote-block my-4">
+                    <p>Committed to delivering engineered, standards-compliant results on every Houtech project.</p>
+                </div>
+
+                {% if team_member.skills %}
+                <h3 class="h5 mt-4 mb-3">Professional Skills</h3>
+                {% for skill, percentage in team_member.skills.items %}
+                <div class="skill">
+                    <div class="top"><span>{{ skill }}</span><span>{{ percentage }}%</span></div>
+                    <div class="track"><div class="fill" data-percent="{{ percentage }}"></div></div>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <div class="mt-4 pt-2">
+                    <a class="btn btn-outline-navy" href="{% url 'team' %}"><i class="fa-solid fa-arrow-left"></i> Back to Team</a>
+                    <a class="btn btn-navy ms-2" href="{% url 'contact' %}">Work With Us <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

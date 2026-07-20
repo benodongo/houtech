@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ portfolio_item.title }} | Houtech{% endblock %}
+{% block content %}
+
+<!-- Page hero -->
+<section class="page-hero" style="background-image: url('{{ portfolio_item.image.url }}');">
+    <span class="ph-ring"></span>
+    <div class="container">
+        {% with pt=portfolio_item.categories.first %}{% if pt %}<span class="ph-eyebrow">{{ pt.name }}</span>{% elif portfolio_item.project_type %}<span class="ph-eyebrow">{{ portfolio_item.project_type }}</span>{% endif %}{% endwith %}
+        <h1>{{ portfolio_item.title }}</h1>
+        <nav class="breadcrumb-ht">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Home</a>
+            <span class="sep">/</span>
+            <a href="{% url 'projects' %}">Projects</a>
+            <span class="sep">/</span>
+            <span>{{ portfolio_item.title }}</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Details -->
+<section class="section">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Main -->
+            <div class="col-lg-8" data-reveal>
+                <div class="media-frame tall mb-4">
+                    <span class="img-tag">{{ portfolio_item.project_type|default:"Project" }}</span>
+                    <img src="{{ portfolio_item.image.url }}" alt="{{ portfolio_item.title }}">
+                </div>
+
+                <span class="eyebrow">Project Overview</span>
+                <h2 class="section-title h3 mb-3">{{ portfolio_item.title }}</h2>
+                <p class="lead-ht">{{ portfolio_item.details|default:portfolio_item.description }}</p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="cs-block">
+                            <h3>The Scope</h3>
+                            <p>{{ portfolio_item.description|truncatewords:30 }}</p>
+                        </div>
+                        <div class="cs-block">
+                            <h3>Our Approach</h3>
+                            <p>Careful planning, qualified engineers and modern methods to deliver a durable, standards-compliant result.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cs-block">
+                            <h3>The Outcome</h3>
+                            <p>Completed to specification and handed over on schedule, to the client's full satisfaction.</p>
+                        </div>
+                        <div class="cs-block">
+                            <h3>Standards</h3>
+                            <p>Executed under strict safety and quality controls in line with national engineering requirements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="check-list row row-cols-1 row-cols-sm-2 g-2 mt-3">
+                    <li class="col">Delivered on schedule</li>
+                    <li class="col">Engineered to national standards</li>
+                    <li class="col">Managed by qualified engineers</li>
+                    <li class="col">Strict safety &amp; quality control</li>
+                </ul>
+
+                <div class="d-flex justify-content-between mt-5 pt-4 border-top">
+                    <a class="btn btn-outline-navy" href="{% url 'projects' %}"><i class="fa-solid fa-arrow-left"></i> All Projects</a>
+                    <a class="btn btn-navy" href="{% url 'contact' %}">Start a Project <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4" data-reveal data-reveal-delay="1">
+                <div class="detail-card sticky">
+                    <h3>Project Information</h3>
+                    <ul class="detail-list">
+                        <li><span class="k"><i class="fa-solid fa-layer-group"></i> Type</span><span class="v">{{ portfolio_item.project_type|default:"—" }}</span></li>
+                        <li><span class="k"><i class="fa-solid fa-user-tie"></i> Client</span><span class="v">{{ portfolio_item.clients|default:"—" }}</span></li>
+                        <li><span class="k"><i class="fa-solid fa-compass-drafting"></i> Architects</span><span class="v">{{ portfolio_item.architects|default:"—" }}</span></li>
+                        <li><span class="k"><i class="fa-regular fa-calendar"></i> Completion</span><span class="v">{% if portfolio_item.completion_date %}{{ portfolio_item.completion_date|date:"M Y" }}{% else %}—{% endif %}</span></li>
+                        {% if portfolio_item.categories.all %}<li><span class="k"><i class="fa-solid fa-tags"></i> Category</span><span class="v">{% for c in portfolio_item.categories.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></li>{% endif %}
+                    </ul>
+                    <div class="quote-block mt-4">
+                        <p>Have a similar project? Let's discuss how Houtech can deliver it for you.</p>
+                    </div>
+                    <a class="btn btn-amber w-100 justify-content-center mt-4" href="{% url 'contact' %}">Request a Quote <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related projects -->
+{% if projects %}
+<section class="section bg-soft has-decor">
+    <span class="dot-grid" style="top:40px;right:24px;"></span>
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Keep Exploring</span>
+            <h2 class="section-title">More <span class="text-amber">Projects</span></h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% for item in projects %}
+            <div class="col-lg-5 col-md-6" data-reveal data-reveal-delay="{{ forloop.counter0 }}">
+                <a class="project-card" href="{% url 'project_detail' item.pk %}">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    <span class="plus"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    <div class="overlay">
+                        <div class="cat">{% for c in item.categories.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+                        <h3>{{ item.title }}</h3>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Message Sent | Houtech{% endblock %}
+{% block content %}
+
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 text-center" data-reveal>
+                <div class="info-tile d-inline-flex mx-auto mb-4" style="width:auto;">
+                    <div class="ic" style="width:64px;height:64px;font-size:1.6rem;"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <h1 class="section-title">Thank You!</h1>
+                <p class="lead-ht">Your message has been sent successfully. Our team will get back to you shortly.</p>
+                <a class="btn btn-navy btn-lg mt-3" href="{% url 'index' %}"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Contact Us | Houtech{% endblock %}
+{% block content %}
+
+<!-- Page hero -->
+<section class="page-hero" style="background-image: url('{% static 'images/contact.jpg' %}');">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <nav class="breadcrumb-ht">
+            <a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Home</a>
+            <span class="sep">/</span>
+            <span>Contact Us</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8" data-reveal>
+                <div class="contact-card">
+                    <span class="eyebrow">Get In Touch</span>
+                    <h2 class="section-title h3 mb-4">Send Us A Message</h2>
+                    <form class="contact-form" method="post" action="{% url 'contact' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6"><div class="md-field">{{ form.name }}<label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label></div></div>
+                            <div class="col-md-6"><div class="md-field">{{ form.phone }}<label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label></div></div>
+                            <div class="col-md-6"><div class="md-field">{{ form.email }}<label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label></div></div>
+                            <div class="col-md-6"><div class="md-field">{{ form.subject }}<label for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label></div></div>
+                            <div class="col-12"><div class="md-field">{{ form.message }}<label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label></div></div>
+                            <div class="col-12">
+                                <button class="btn btn-amber btn-lg" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-4" data-reveal data-reveal-delay="1">
+                <div class="d-flex flex-column gap-3">
+                    <div class="info-tile">
+                        <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+                        <div><h3>Visit Us</h3><p>ViewPark Towers, 19th Floor, Nairobi</p></div>
+                    </div>
+                    <div class="info-tile">
+                        <div class="ic"><i class="fa-solid fa-phone"></i></div>
+                        <div><h3>Call Us</h3><p><a href="tel:+254733556647">+254 733 556 647</a></p></div>
+                    </div>
+                    <div class="info-tile">
+                        <div class="ic"><i class="fa-solid fa-envelope"></i></div>
+                        <div><h3>Email Us</h3><p><a href="mailto:info@houtech.co.ke">info@houtech.co.ke</a></p></div>
+                    </div>
+                    <div class="info-tile">
+                        <div class="ic"><i class="fa-solid fa-briefcase"></i></div>
+                        <div><h3>Careers</h3><p><a href="mailto:careers@houtech.co.ke">careers@houtech.co.ke</a></p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map -->
+<section class="pb-0">
+    <div class="ratio ratio-21x9">
+        <iframe src="https://www.google.com/maps?q=View%20Park%20Towers%20Nairobi&output=embed" title="Houtech location" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+{% endblock %}

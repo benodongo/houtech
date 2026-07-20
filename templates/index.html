@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Houtech | Building Kenya's Future{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-slide active" style="background-image: url('{% static 'revolution/assets/bg1.jpg' %}');"></div>
+    <div class="hero-slide" style="background-image: url('{% static 'revolution/assets/bg2.jpg' %}');"></div>
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-eyebrow">Best Construction Company in Kenya</span>
+            <h1>Building <span>Superior</span> Infrastructure &amp; High-Quality Results</h1>
+            <p>From roads and schools to hospitals, estates, dams and boreholes — Houtech delivers reliable general construction and supplies across Kenya.</p>
+            <div class="hero-actions">
+                <a class="btn btn-amber btn-lg" href="{% url 'projects' %}">View Projects <i class="fa-solid fa-arrow-right"></i></a>
+                <a class="btn btn-outline-light btn-lg" href="{% url 'services' %}">Our Services</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="n"><span data-count="120">0</span><span class="suffix">+</span></div>
+                    <div class="t">Projects Delivered</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="n"><span data-count="5">0</span><span class="suffix">+</span></div>
+                    <div class="t">Years Experience</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="n"><span data-count="30">0</span><span class="suffix">+</span></div>
+                    <div class="t">Happy Clients</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a class="hero-scroll" href="#about">
+        <span>Scroll</span>
+        <span class="mouse"></span>
+    </a>
+    <div class="hero-dots">
+        <button class="active" aria-label="Slide 1"></button>
+        <button aria-label="Slide 2"></button>
+    </div>
+</section>
+
+<!-- Highlights strip -->
+<section class="pb-0">
+    <div class="container highlights">
+        <div class="row g-4">
+            <div class="col-lg-4" data-reveal>
+                <div class="highlight-card">
+                    <div class="ic"><i class="fa-solid fa-certificate"></i></div>
+                    <div>
+                        <h3>Licensed &amp; Registered</h3>
+                        <p>A fully registered Kenyan contractor delivering to national engineering standards.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-reveal data-reveal-delay="1">
+                <div class="highlight-card">
+                    <div class="ic"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <h3>On-Time Delivery</h3>
+                        <p>Clear milestones and disciplined project management keep every build on schedule.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-reveal data-reveal-delay="2">
+                <div class="highlight-card">
+                    <div class="ic"><i class="fa-solid fa-medal"></i></div>
+                    <div>
+                        <h3>Quality Guaranteed</h3>
+                        <p>Robust civil works engineered to last, backed by an experienced technical team.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="section has-decor" id="about">
+    <span class="blob blob-amber" style="width:320px;height:320px;top:-60px;left:-120px;"></span>
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-reveal>
+                <div class="media-stack">
+                    <div class="media-frame accent">
+                        <img src="{% static 'images/p6.jpeg' %}" alt="Houtech construction site">
+                        <div class="experience-badge">
+                            <div class="n">5+</div>
+                            <div class="t">Years of<br>Experience</div>
+                        </div>
+                    </div>
+                    <div class="badge-float">
+                        <div class="ic"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <div class="n">30+</div>
+                            <div class="t">Satisfied clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-reveal data-reveal-delay="1">
+                <div class="section-head left p-0 m-0">
+                    <span class="eyebrow">About Houtech</span>
+                    <h2 class="section-title">The Best Construction With Design <span class="text-amber">Consistency</span></h2>
+                    <p class="section-desc">Houtech is proud to be recognized as a leading supply and general construction company in Kenya, majoring in the construction of roads, schools, hospitals, estates, dams and boreholes.</p>
+                </div>
+                <p class="lead-ht mt-3">Our construction expertise, advanced technology and customized building solutions help create a new world. Regardless of the size or type of your project, we make it happen.</p>
+                <ul class="check-list row row-cols-1 row-cols-sm-2 g-2 mt-2">
+                    <li class="col">Quality civil works infrastructure</li>
+                    <li class="col">Timely, contractual delivery</li>
+                    <li class="col">Experienced, skilled team</li>
+                    <li class="col">Trusted by major clients</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-navy" href="{% url 'contact' %}">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+                    <a class="btn btn-outline-navy" href="{% url 'about' %}">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section bg-soft">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Our Services</span>
+            <h2 class="section-title">Major <span class="text-amber">Services</span></h2>
+            <p class="section-desc">Comprehensive construction and supply solutions delivered to the highest standards.</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="{{ forloop.counter0|divisibleby:3|yesno:'0,1' }}">
+                <div class="card-ht service-card">
+                    <div class="thumb">
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                        <span class="icon"><i class="fa-solid fa-helmet-safety"></i></span>
+                    </div>
+                    <div class="body">
+                        <h3>{{ service.title }}</h3>
+                        <p class="text-truncate">{{ service.description }}</p>
+                        <a class="more" href="{% url 'services' %}">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">Services will appear here soon.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects -->
+<section class="section has-decor">
+    <span class="dot-grid" style="top:60px;right:24px;"></span>
+    <div class="container" data-filter-group>
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Our Portfolio</span>
+            <h2 class="section-title">Featured <span class="text-amber">Projects</span></h2>
+            <p class="section-desc">A selection of infrastructure and building works delivered across Kenya.</p>
+        </div>
+        {% if categories %}
+        <div class="pf-filter" data-reveal>
+            <button class="active" data-filter="all">All</button>
+            {% for cat in categories %}
+            <button data-filter="{{ cat.name|slugify }}">{{ cat.name }}</button>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="row g-4">
+            {% for item in featured_projects %}
+            <div class="col-lg-4 col-md-6 pf-item" data-cat="{% for c in item.categories.all %}{{ c.name|slugify }} {% endfor %}" data-reveal data-reveal-delay="{{ forloop.counter0|divisibleby:3|yesno:'0,1' }}">
+                <a href="{% url 'project_detail' item.pk %}" class="project-card">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    <span class="plus"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    <div class="overlay">
+                        {% with item.categories.first as c %}{% if c %}<span class="cat">{{ c.name }}</span>{% endif %}{% endwith %}
+                        <h3>{{ item.title }}</h3>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">Projects will appear here soon.</div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5" data-reveal>
+            <a class="btn btn-outline-navy btn-lg" href="{% url 'projects' %}">View All Projects <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="section bg-navy">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">How We Do It</span>
+            <h2 class="section-title text-white">We Go The Extra Mile To Build The <span class="text-amber">Best</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4" data-reveal>
+                <div class="feature-box on-dark">
+                    <div class="icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                    <h3>The Preparation &amp; Brief</h3>
+                    <p>Establishing clear milestones for progress reporting, careful study, approval and the best possible plan.</p>
+                </div>
+            </div>
+            <div class="col-lg-4" data-reveal data-reveal-delay="1">
+                <div class="feature-box on-dark">
+                    <div class="icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>The Conceptual Design</h3>
+                    <p>The scheme develops the concept, taking a broader, more functional and practical approach.</p>
+                </div>
+            </div>
+            <div class="col-lg-4" data-reveal data-reveal-delay="2">
+                <div class="feature-box on-dark">
+                    <div class="icon"><i class="fa-solid fa-ruler-combined"></i></div>
+                    <h3>Fully Technical Designs</h3>
+                    <p>Technical designs continue through preparation, production information and detailed delivery.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team preview -->
+<section class="section">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3" data-reveal>
+            <div class="section-head left m-0 p-0" style="max-width:560px;">
+                <span class="eyebrow">Our Team</span>
+                <h2 class="section-title">Meet The <span class="text-amber">Experts</span></h2>
+            </div>
+            <a class="btn btn-outline-navy" href="{% url 'team' %}">All Team Members <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for member in team_members %}
+            <div class="col-lg-3 col-md-6" data-reveal data-reveal-delay="{{ forloop.counter0 }}">
+                <a href="{% url 'team_detail' member.pk %}" class="team-mini">
+                    <img src="{{ member.image.url }}" alt="{{ member.name }}">
+                    <div class="cap">
+                        <div class="n">{{ member.name }}</div>
+                        <div class="r">{{ member.position }}</div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section bg-navy has-decor">
+    <span class="blob blob-amber" style="width:300px;height:300px;bottom:-90px;right:-60px;"></span>
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Testimonials</span>
+            <h2 class="section-title text-white">What Our <span class="text-amber">Clients Say</span></h2>
+        </div>
+        <div class="tstm-wrap" data-carousel data-reveal>
+            <div class="tstm-track">
+                <div class="testimonial">
+                    <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>Houtech handled our transmission line foundations with real professionalism. The work was completed on schedule and to a very high engineering standard.</p>
+                    <div class="who">
+                        <div class="who-ic ic" style="width:52px;height:52px;border-radius:50%;background:var(--ht-navy);color:var(--ht-amber);display:flex;align-items:center;justify-content:center;font-weight:700;">KE</div>
+                        <div><div class="n">KETRACO</div><div class="r">Energy Infrastructure</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>The market shed project was delivered exactly as promised. Communication was clear throughout and the quality of the finished structure is excellent.</p>
+                    <div class="who">
+                        <div class="who-ic ic" style="width:52px;height:52px;border-radius:50%;background:var(--ht-navy);color:var(--ht-amber);display:flex;align-items:center;justify-content:center;font-weight:700;">KC</div>
+                        <div><div class="n">Kisii County</div><div class="r">Public Works</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>Our office renovation was managed with minimal disruption and delivered on time. A reliable partner we would gladly work with again.</p>
+                    <div class="who">
+                        <div class="who-ic ic" style="width:52px;height:52px;border-radius:50%;background:var(--ht-navy);color:var(--ht-amber);display:flex;align-items:center;justify-content:center;font-weight:700;">NF</div>
+                        <div><div class="n">NETFUND</div><div class="r">Government Agency</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>From boreholes to civil works, Houtech consistently brings the right expertise and equipment. Highly recommended for serious construction needs.</p>
+                    <div class="who">
+                        <div class="who-ic ic" style="width:52px;height:52px;border-radius:50%;background:var(--ht-navy);color:var(--ht-amber);display:flex;align-items:center;justify-content:center;font-weight:700;">KU</div>
+                        <div><div class="n">KURA</div><div class="r">Roads Authority</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tstm-nav">
+                <button data-dir="prev" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
+                <button data-dir="next" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clients -->
+<section class="section">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="eyebrow">Our Clients</span>
+            <h2 class="section-title">Our Trusted Big <span class="text-amber">Clients</span></h2>
+        </div>
+        <div class="row g-3 row-cols-2 row-cols-md-4" data-reveal>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/kura.jpg' %}" alt="KURA"></div></div>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/ketraco.png' %}" alt="KETRACO"></div></div>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/kisii.jpg' %}" alt="Kisii"></div></div>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/camc.jpg' %}" alt="CAMC"></div></div>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/isolux.jpg' %}" alt="Isolux"></div></div>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/mespt.jpg' %}" alt="MESPT"></div></div>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/netfund.jpg' %}" alt="NETFUND"></div></div>
+            <div class="col"><div class="client-logo"><img src="{% static 'clients/ministry.jpg' %}" alt="Ministry"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" style="background-image: url('{% static 'revolution/assets/bg2.jpg' %}');">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8" data-reveal>
+                <h2 class="mb-2">Ready to start your next construction project?</h2>
+                <p class="text-white-70 mb-0">Regardless of the size or type of your construction, we make it happen.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="1">
+                <a class="btn btn-amber btn-lg" href="{% url 'contact' %}">Get a Free Quote <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
